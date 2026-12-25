@@ -1,0 +1,5 @@
+const fs=require('fs')
+const read=n=>fs.readFileSync(__dirname+'/'+n,'utf8')
+const script=['tasks','art','game'].map(n=>read(n+'.js')).join('\n')
+new Function(script)
+fs.writeFileSync('Новогодний свояк.html',read('index.html').replace('/*CODE*/',()=>script).replace('SCENE',fs.readFileSync(__dirname+'/snow.webp').toString('base64')))
